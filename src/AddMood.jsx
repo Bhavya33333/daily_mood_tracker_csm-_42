@@ -23,11 +23,14 @@ function AddMood() {
     }
 
     try {
-      await axios.post("http://localhost:5000/moods", {
+    await axios.post(
+      "https://daily-mood-tracker-backend-sci4.onrender.com/moods",
+      {
         mood,
         note,
         date,
-      });
+      }
+    );
 
       alert("Mood Saved Successfully! 🎉");
 

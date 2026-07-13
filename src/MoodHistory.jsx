@@ -14,24 +14,26 @@ function MoodHistory() {
   };
 
   const getMoods = () => {
-    axios
-      .get("http://localhost:5000/moods")
-      .then((res) => setMoods(res.data))
-      .catch((err) => console.log(err));
-  };
+  axios
+    .get(
+      "https://daily-mood-tracker-backend-sci4.onrender.com/moods"
+    )
+    .then((res) => setMoods(res.data))
+    .catch((err) => console.log(err));
+};
 
   useEffect(() => {
     getMoods();
   }, []);
 
   const deleteMood = async (id) => {
-    if (window.confirm("Delete this mood entry?")) {
-      await axios.delete(
-        `http://localhost:5000/moods/${id}`
-      );
-      getMoods();
-    }
-  };
+  if (window.confirm("Delete this mood entry?")) {
+    await axios.delete(
+      `https://daily-mood-tracker-backend-sci4.onrender.com/moods/${id}`
+    );
+    getMoods();
+  }
+};
 
   const filtered = moods.filter((m) =>
     new Date(m.date)

@@ -5,12 +5,14 @@ import MoodCard from "./MoodCard";
 function Dashboard() {
   const [moods, setMoods] = useState([]);
 
-  useEffect(() => {
-    axios
-      .get("http://localhost:5000/moods")
-      .then((res) => setMoods(res.data))
-      .catch((err) => console.log(err));
-  }, []);
+ useEffect(() => {
+  axios
+    .get(
+      "https://daily-mood-tracker-backend-sci4.onrender.com/moods"
+    )
+    .then((res) => setMoods(res.data))
+    .catch((err) => console.log(err));
+}, []);
 
   const latestMood =
     moods.length > 0 ? moods[0].mood : "No Mood Recorded";
